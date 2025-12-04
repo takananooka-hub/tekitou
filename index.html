@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>一桁＋一桁のたし算クイズ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { 
+      font-family: sans-serif; 
+      text-align: center; 
+      margin: 0; 
+      padding: 20px;
+    }
+    h1 { margin-top: 10px; }
+    .box { 
+      font-size: 28px; 
+      margin: 20px; 
+    }
+    input { 
+      font-size: 26px; 
+      width: 120px; 
+      text-align: center; 
+    }
+    button { 
+      font-size: 22px; 
+      padding: 10px 24px; 
+      margin-top: 16px; 
+      cursor: pointer;
+    }
+    #result { margin-top: 30px; }
+    .info {
+      font-size: 14px;
+      color: #555;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>一桁＋一桁のたし算クイズ</h1>
+  <p>10問にチャレンジしよう！</p>
+
+  <div id="quiz" class="box"></div>
+
+  <input type="number" id="answer" inputmode="numeric">
+  <br>
+  <button onclick="check()">こたえる！</button>
+
+  <h2 id="result"></h2>
+
+  <p class="info">※ このページは1枚のHTMLだけで動くので、GitHub Pages にそのまま使えます。</p>
+
+  <script>
+    let count = 0;
+    let score = 0;
+    let a, b;
+
+    function nextQuestion() {
+      a = Math.floor(Math.random() * 9) + 1; // 1〜9
+      b = Math.floor(Math.random() * 9) + 1; // 1〜9
+      document.getElementById("quiz").textContent =
+        "第 " + (count + 1) + " 問： " + a + " ＋ " + b + " = ?";
+      document.getElementById("answer").focus();
+    }
+
+    function check() {
+      const ansStr = document.getElementById("answer").value;
+      const ans = Number(ansStr);
+
+      if (ansStr === "") {
+        alert("こたえを入れてね");
+        return;
+      }
+
+      if (ans === a + b) {
+        score++;
+      }
+      count++;
+      document.getElementById("answer").value = "";
+
+      if (count < 10) {
+        nextQuestion();
+      } else {
+        document.getElementById("quiz").textContent = "おしまい！";
+        document.getElementById("result").textContent =
+          "あなたの点数は " + score + " / 10 点 でした！";
+      }
+    }
+
+    nextQuestion();
+  </script>
+</body>
+</html>
